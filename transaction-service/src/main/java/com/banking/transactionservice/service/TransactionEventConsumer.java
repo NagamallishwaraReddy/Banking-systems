@@ -24,6 +24,7 @@ public class TransactionEventConsumer {
     private final RedisTemplate<String,String> redisTemplate;
     private static final long OTP_EXPIRY_MINUTES=5;
     private final KafkaTemplate<String,Object> kafkaTemplate;
+    private final TransactionService transactionService;
     private static final String TRANSACTION_OTP_GENERATED_TOPIC="transaction.otp.generated";
 //    Consume verification.required
 //    Generate OTP and ask user to verify
@@ -65,6 +66,21 @@ public class TransactionEventConsumer {
             log.error("Error handling verification required:{}",e.getMessage());
         }
 
+
+    }
+    @KafkaListener(topics = "fraud.check.clear")
+    public void consumerFraudCleanResult(
+            @Payload Map<String,Object> payload
+    ){
+        try {
+            String transactionId=(String) payload.get("transactionId");
+            transactionService.processCleanResult(transactionId);
+
+
+
+        } catch (Exception e) {
+            log.error("Error  processing fraud check result:{}",e.getMessage());
+        }
 
     }
 }
