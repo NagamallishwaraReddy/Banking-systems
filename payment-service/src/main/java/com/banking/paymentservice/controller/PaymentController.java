@@ -3,6 +3,7 @@ package com.banking.paymentservice.controller;
 import com.banking.paymentservice.dto.CreatePaymentRequest;
 import com.banking.paymentservice.dto.PaymentOrderResponse;
 import com.banking.paymentservice.service.PaymentService;
+import com.razorpay.RazorpayException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.Value;
@@ -23,8 +24,8 @@ public class PaymentController {
     private final PaymentService paymentService;
     public ResponseEntity<PaymentOrderResponse> createPaymentOrder(
             @Valid @RequestBody CreatePaymentRequest request
-            ){
-        return ResponseEntity.status(HttpStatus.CREATED).body(paymentService.createaPaymentOrder(request));
+            )throws RazorpayException{
+        return ResponseEntity.status(HttpStatus.CREATED).body(paymentService.createPaymentOrder(request));
     }
     public ResponseEntity<String> handleWebhook(
             @RequestBody Map<String,Object>payload

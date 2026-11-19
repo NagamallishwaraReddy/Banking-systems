@@ -20,7 +20,7 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private String id;
     private String razorpayOrderId;
-    private String razorpayPayments;
+    private String razorpayPaymentId;
     @Column(nullable = false)
     private String accountNumber;
     @Column(nullable = false,precision = 15,scale = 2)
